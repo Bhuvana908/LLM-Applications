@@ -1,11 +1,21 @@
 # FinJudge: Evaluating an AI Personal Finance Advisor
 
-Builds a finance advisor chatbot with Gemini and checks the quality of its answers using LLM-as-a-Judge.
+Builds a finance advisor chatbot with Gemini and evaluates its answers in two ways: a custom LLM-as-a-Judge rubric and the DeepEval framework.
 
 ## Features
 - Two personas: **Friendly** advisor and **Academic** consultant
-- Manual judge with a 1 to 5 rubric: accuracy, clarity, relevance, analogies, follow-up question, persona consistency
-- Automated evaluation with DeepEval (pass threshold 0.7)
+
+## Evaluation methods
+
+### 1. Manual LLM-as-a-Judge
+A custom prompt asks Gemini to score the answer from 1 to 5 on accuracy, clarity, relevance, analogies, follow-up question and persona consistency.
+
+### 2. DeepEval
+Six metrics scored from 0 to 1, with a pass threshold of 0.7:
+- `AnswerRelevancyMetric` for answer relevancy
+- `GEval` custom metrics for accuracy, clarity, use of analogy, follow-up question and persona consistency
+
+DeepEval also uses an LLM as the judge, here through `GeminiModel`.
 
 ## Tech stack
 Python, Google Gen AI SDK, DeepEval, Google Colab
@@ -15,7 +25,7 @@ Python, Google Gen AI SDK, DeepEval, Google Colab
 | Advisor | `gemini-3.6-flash` |
 | Judge | `gemini-3.5-flash-lite` |
 
-## Sample results
+## Sample DeepEval results
 Question: "How should I start investing with a small salary?" (Friendly persona)
 
 | Metric | Score |
