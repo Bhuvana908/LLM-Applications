@@ -25,7 +25,7 @@ Question: "How should I start investing with a small salary?" (Friendly persona)
 | Use of Analogy | 1.00 |
 | Follow-up Question | 1.00 |
 | Persona Consistency | 1.00 |
-| Clarity | Not yet scored (503 error) |
+| Clarity | 1.00 |
 
 ## How to run
 1. Upload `FinJudge_Finance_Advisor_Evaluation.ipynb` to Google Colab.
