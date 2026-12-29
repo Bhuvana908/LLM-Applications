@@ -1,12 +1,23 @@
 # SciSpark: Evaluating an AI Science Explainer for Kids
 
-Builds a Gemini-powered science explainer for children aged 8 to 12 and evaluates its answers using LLM-as-a-Judge.
+Builds a Gemini-powered science explainer for children aged 8 to 12 and evaluates its answers in two ways: a custom LLM-as-a-Judge rubric and the DeepEval framework.
 
 ## Features
 - Two personas: **Friendly** explainer and **Academic** educator
-- Manual judge with a 1 to 5 rubric
-- Six DeepEval metrics: answer relevancy, accuracy, clarity, use of analogy, follow-up question, persona consistency (pass threshold 0.7)
-- Automatic retries when Gemini is busy
+
+The notebook retries automatically when Gemini is busy.
+
+## Evaluation methods
+
+### 1. Manual LLM-as-a-Judge
+A custom prompt asks Gemini to score the answer from 1 to 5 on accuracy, clarity, relevance, analogies, follow-up question and persona consistency.
+
+### 2. DeepEval
+Six metrics scored from 0 to 1, with a pass threshold of 0.7:
+- `AnswerRelevancyMetric` for answer relevancy
+- `GEval` custom metrics for accuracy, clarity, use of analogy, follow-up question and persona consistency
+
+DeepEval also uses an LLM as the judge, here through `GeminiModel`.
 
 ## Tech stack
 Python, Google Gen AI SDK, DeepEval, Google Colab
